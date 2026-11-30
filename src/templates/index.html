@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Warehouse manager</title>
+  </head>
+  <body>
+    <h1>Warehouse manager</h1>
+
+    {% if error %}
+      <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <h2>Create a warehouse</h2>
+    <form action="{{ url_for('create_warehouse') }}" method="post">
+      <label>
+        Name
+        <input name="name" required>
+      </label>
+      <label>
+        Maximum capacity
+        <input name="capacity" type="number" min="0" step="any" required>
+      </label>
+      <button type="submit">Create</button>
+    </form>
+
+    <h2>Warehouses</h2>
+    {% if warehouses %}
+      {% for warehouse in warehouses %}
+        <section>
+          <h3>{{ warehouse.name }}</h3>
+          <p>Balance: {{ warehouse.varasto.saldo }}</p>
+          <p>Maximum capacity: {{ warehouse.varasto.tilavuus }}</p>
+          <p>Remaining space: {{ warehouse.varasto.paljonko_mahtuu() }}</p>
+          <form action="{{ url_for('update_warehouse', warehouse_id=loop.index0, action='add') }}" method="post">
+            <label>
+              Amount to add
+              <input name="amount" type="number" min="0" step="any" required>
+            </label>
+            <button type="submit">Add</button>
+          </form>
+          <form action="{{ url_for('update_warehouse', warehouse_id=loop.index0, action='remove') }}" method="post">
+            <label>
+              Amount to remove
+              <input name="amount" type="number" min="0" step="any" required>
+            </label>
+            <button type="submit">Remove</button>
+          </form>
+        </section>
+      {% endfor %}
+    {% else %}
+      <p>No warehouses have been created yet.</p>
+    {% endif %}
+  </body>
+</html>
