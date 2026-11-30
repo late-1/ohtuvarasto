@@ -6,5 +6,5 @@
 Run the warehouse web application from the repository root with:
 
 ```sh
-python src/app.py
+uv run python src/app.py
 ```
